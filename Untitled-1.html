@@ -1,0 +1,355 @@
+<!--
+Murugan Decor and Events - Single-file Website Template
+Theme: Black + Gold (Premium)
+Includes: Home, Services, Gallery, About, Contact, WhatsApp booking button, responsive layout, simple JS for mobile nav & gallery modal
+Instructions: Save this file as `index.html`. Replace placeholders (images, phone number, email) with your real content. Logo is text-based and styled in the header. 
+-->
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Murugan Decor and Events</title>
+  <meta name="description" content="Murugan Decor and Events — Balloon decoration & live food counters: popcorn, cotton candy, pani puri, chocolate fountain and more." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b0b0b; /* deep black */
+      --card:#0f0f0f;
+      --gold:#d4af37; /* gold accent */
+      --muted:#bfbfbf;
+      --glass: rgba(255,255,255,0.03);
+      --radius:14px;
+      --max-w:1100px;
+      font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      color-scheme: dark;
+    }
+    /* POP-UP MENU ON PAGE LOAD */
+nav ul li {
+  opacity: 100;
+  transform: scale(0.6);
+  animation: popup 0.5s ease forwards;
+}
+
+nav ul li:nth-child(1) { animation-delay: 0.1s; }
+nav ul li:nth-child(2) { animation-delay: 0.2s; }
+nav ul li:nth-child(3) { animation-delay: 0.3s; }
+nav ul li:nth-child(4) { animation-delay: 0.4s; }
+nav ul li:nth-child(5) { animation-delay: 0.5s; }
+
+@keyframes popup {
+  0% { opacity: 0; transform: scale(0.5); }
+  60% { opacity: 1; transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+/* HOVER ANIMATION + GOLD GLOW */
+nav ul li a {
+  color: var(--gold);
+  padding: 6px 12px;
+  display: inline-block;
+  transition: 0.3s ease;
+}
+
+nav ul li a:hover {
+  transform: translateY(-5px) scale(1.05);
+  color: #fff;
+  text-shadow: 0 0 10px rgba(255,215,0,0.8),
+               0 0 20px rgba(255,215,0,0.5);
+}
+
+/* UNDERLINE EFFECT ON HOVER */
+nav ul li a::after {
+  content: "";
+  width: 0;
+  height: 2px;
+  background: var(--gold);
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  transition: 0.3s ease;
+}
+
+nav ul li a:hover::after {
+  width: 100%;
+}
+
+/* CLICK ANIMATION */
+nav ul li a:active {
+  transform: scale(0.92);
+  filter: brightness(150%);
+  text-shadow: 0 0 15px rgba(255,215,0,1);
+}
+
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:linear-gradient(180deg, var(--bg), #050505);color:#fff}
+    a{color:var(--gold);text-decoration:none}
+    .container{max-width:var(--max-w);margin:0 auto;padding:28px}
+
+    /* Header */
+    header{position:sticky;top:0;z-index:40;background:linear-gradient(180deg, rgba(11,11,11,0.85), rgba(11,11,11,0.6));backdrop-filter: blur(6px);border-bottom:1px solid rgba(255,255,255,0.03)}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+    .brand{display:flex;align-items:center;gap:14px}
+    .logo{display:flex;flex-direction:column;gap:2px}
+    .logo .name{font-weight:800;letter-spacing:0.6px;font-size:40px;color:var(--gold)}
+    .logo .sub{font-size:22px;color:var(--muted);text-transform:uppercase}
+    nav ul{display:flex;gap:18px;align-items:center;margin:0;padding:0;list-style:none}
+    nav li{font-weight:500}
+    .cta{display:inline-flex;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;background:linear-gradient(90deg, rgba(212,175,55,0.12), rgba(212,175,55,0.06));border:1px solid rgba(212,175,55,0.12)}
+
+    /* Mobile */
+    .hamburger{display:none;border:0;background:none;color:var(--muted);font-size:20px}
+    @media(max-width:900px){nav ul{display:none}.hamburger{display:block}}
+
+    /* Hero */
+    .hero{padding:56px 0;display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center}
+    .hero .intro h1{margin:0;font-size:40px;line-height:1.02}
+    .hero p.lead{color:var(--muted);margin:12px 0 18px}
+    .hero .actions{display:flex;gap:12px}
+    .btn{padding:12px 18px;border-radius:12px;font-weight:600;border:1px solid rgba(255,255,255,0.06);background:transparent}
+    .btn.primary{background:linear-gradient(90deg,var(--gold), #c89f2a);color:#0b0b0b;border:0}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:16px;border:1px solid rgba(255,255,255,0.03)}
+
+    /* Services */
+    .services{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
+    .service{padding:16px;border-radius:12px;background:var(--glass);border:1px solid rgba(255,255,255,0.02)}
+    .service h4{margin:8px 0}
+
+    @media(max-width:900px){.hero{grid-template-columns:1fr;}.services{grid-template-columns:1fr 1fr}}
+    @media(max-width:560px){.services{grid-template-columns:1fr}}
+
+    /* Gallery */
+    .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+    .gallery img{width:100%;height:140px;object-fit:cover;border-radius:8px;cursor:pointer}
+    @media(max-width:900px){.gallery{grid-template-columns:repeat(2,1fr)}}
+
+    /* About & contact */
+    .about{display:flex;gap:18px;align-items:center;margin-top:26px}
+    .about .txt{flex:1}
+    .contact{display:grid;grid-template-columns:1fr 320px;gap:18px;margin-top:18px}
+
+    /* Footer */
+    footer{text-align:center;padding:28px 0;color:var(--muted);border-top:1px solid rgba(255,255,255,0.02);margin-top:36px}
+
+    /* Small helpers */
+    .muted{color:var(--muted)}
+    .tag{display:inline-block;padding:6px 10px;border-radius:999px;background:rgba(212,175,55,0.08);color:var(--gold);font-weight:600}
+
+    /* Modal */
+    .modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.6);z-index:90}
+    .modal .modal-body{max-width:900px;width:95%;background:var(--card);padding:18px;border-radius:12px}
+
+    /* Simple form */
+    input,textarea{width:100%;padding:12px;border-radius:10px;background:transparent;border:1px solid rgba(255,255,255,0.06);color:#fff}
+    label{display:block;margin-bottom:6px;font-size:13px;color:var(--muted)}
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    @media(max-width:760px){.contact{grid-template-columns:1fr}.grid-2{grid-template-columns:1fr}}
+
+    /* subtle animation */
+    .fade-up{opacity:0;transform:translateY(8px);transition:all .5s ease}
+    .fade-up.show{opacity:1;transform:none}
+    /* WhatsApp Button Pop Animation */
+.cta {
+  position: relative;
+  animation: btnPop 0.6s ease forwards;
+  transition: 0.25s;
+}
+
+.cta:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 18px rgba(212, 175, 55, 0.6);
+}
+
+.cta:active {
+  transform: scale(0.95);
+}
+
+/* popup animation */
+@keyframes btnPop {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.15);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="nav">
+        <div class="brand">
+          <div class="logo">
+            <div class="name">MURUGAN</div>
+            <div class="sub">Decor & Events</div>
+          </div>
+          <div style="margin-left:8px;">
+            <div class="muted" style="font-size:13px">Balloon Decor & Live Food Counters</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:14px">
+          <nav>
+            <ul>
+              <li><a href="#home">Home</a></li>
+              <li><a href="#services">Services</a></li>
+              <li><a href="#gallery">Gallery</a></li>
+              <li><a href="#about">About</a></li>
+              <li><a href="#contact">Contact</a></li>
+            </ul>
+
+          <a class="cta" href="https://wa.me/7305200920" target="_blank" rel="noopener"> 
+            <strong>Book on WhatsApp</strong>
+          </a>
+          <button class="hamburger" aria-label="menu" onclick="toggleNav()">☰</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="home">
+    <section class="hero">
+      <div class="intro fade-up show">
+        <div class="tag">Events • Parties • Live Counters</div>
+        <h1>Premium Balloon Decor & Live Food Counters<br><span style="color:var(--gold)">Murugan Decor and Events</span></h1>
+        <p class="lead">We create joyful moments — colourful balloon installations and fun live food counters like popcorn, cotton candy, pani-puri and chocolate fountain for birthdays, weddings and corporate events.</p>
+        <div class="actions">
+          <a class="btn primary" href="#contact">Get a Quote</a>
+          <a class="btn" href="#gallery">See Gallery</a>
+        </div>
+
+        <div style="margin-top:18px" class="card">
+          <strong>Popular package:</strong> Birthday Special — Balloon arch + Popcorn & Cotton Candy Counter. <br>
+          <small class="muted">Custom packages available. Discounts for school & community events.</small>
+        </div>
+      </div>
+
+      <aside class="card" style="height:100%">
+        <h3 style="margin:0 0 8px 0">Quick Contact</h3>
+        <p class="muted" style="margin:0 0 12px">Message us on WhatsApp for fast booking</p>
+        <a class="btn primary" href="https://wa.me/7305200920" target="_blank" rel="noopener">WhatsApp: +91 7305200920</a>
+
+        <hr style="border:none;border-top:1px solid rgba(255,255,255,0.03);margin:14px 0" />
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <div style="min-width:150px;">
+            <h4 style="margin:0">Services</h4>
+            <p class="muted" style="margin:6px 0 0">Balloon decor, arches, columns, photo-frames, table decors</p>
+          </div>
+          <div style="min-width:110px;">
+            <h4 style="margin:0">Live Counters</h4>
+            <p class="muted" style="margin:6px 0 0">Popcorn, Cotton Candy, Pani Puri, Chocolate Fountain & more</p>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Services -->
+    <section id="services" style="margin-top:28px">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+        <h2 style="margin:0">Our Services</h2>
+        <div class="muted">Custom packages available • Free consultation</div>
+      </div>
+
+      <div class="services">
+        <div class="service">
+          <h4>Balloon Decorations</h4>
+          <p class="muted">Stage backdrops, arches, garlands, thematic designs, helium balloons.</p>
+        </div>
+        <div class="service">
+          <h4>Popcorn Counter</h4>
+          <p class="muted">Freshly popped popcorn with salt/sweet/flavour options. Ideal for kids' parties.</p>
+        </div>
+        <div class="service">
+          <h4>Cotton Candy Counter</h4>
+          <p class="muted">Fluffy cotton candy made live in flavours & colours of your choice.</p>
+        </div>
+        <div class="service">
+          <h4>Pani Puri Live Counter</h4>
+          <p class="muted">Hygienic live pani-puri station with tasty chutneys and fillings.</p>
+        </div>
+        <div class="service">
+          <h4>Chocolate Fountain</h4>
+          <p class="muted">3-tier chocolate fountain with fresh fruit, marshmallows & dipping items.</p>
+        </div>
+        <div class="service">
+          <h4>Custom Event Packages</h4>
+          <p class="muted">Birthday, Baby shower, Corporate & School events. Tell us your idea — we'll bring it to life.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery -->
+<section id="gallery" style="margin-top:28px; color:white;">
+  
+    <!-- Title + Subtitle -->
+    <div style="margin-bottom:25px;">
+      <h2 style="
+        font-size:40px;
+        margin:0;
+        color:#FFD700;          /* GOLD COLOR */
+        font-weight:800;
+      ">
+        Gallery
+      </h2>
+  
+      <p style="
+        margin:5px 0 0;
+        font-size:18px;
+        color:#ccc;
+      ">
+        Our balloon decor and live food counters
+      </p>
+    </div>
+  
+    <!-- Image Grid -->
+    <div style="
+      display:flex;
+      flex-wrap:wrap;
+      gap:20px;
+    ">
+      <div style="width:23%; text-align:center;">
+        <img src="your-image1.jpg" style="width:100%; border-radius:10px;">
+        <p>Balloon Decor</p>
+      </div>
+  
+      <div style="width:23%; text-align:center;">
+        <img src="your-image2.jpg" style="width:100%; border-radius:10px;">
+        <p>Popcorn Counter</p>
+      </div>
+  
+      <div style="width:23%; text-align:center;">
+        <img src="your-image3.jpg" style="width:100%; border-radius:10px;">
+        <p>Cotton Candy</p>
+      </div>
+  
+      <div style="width:23%; text-align:center;">
+        <img src="your-image4.jpg" style="width:100%; border-radius:10px;">
+        <p>Pani Puri</p>
+      </div>
+  
+      <div style="width:23%; text-align:center;">
+        <img src="your-image5.jpg" style="width:100%; border-radius:10px;">
+        <p>Chocolate Fountain</p>
+      </div>
+  
+      <div style="width:23%; text-align:center;">
+        <img src="your-image6.jpg" style="width:100%; border-radius:10px;">
+        <p>Event Package</p>
+      </div>
+    </div>
+  </section>
+  
+
+      
+
+    
